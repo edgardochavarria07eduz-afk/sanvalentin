@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+}
+
+.sobre{
+    position:relative;
+    width:320px;
+    height:200px;
+    background:#ff4d6d;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    transition:0.5s;
+}
+
+.sobre:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ff8fa3;
+    clip-path:polygon(0 0,50% 60%,100% 0);
+    transition:0.5s;
+    transform-origin:top;
+}
+
+.sobre.abierto:before{
+    transform:rotateX(180deg);
+}
+
+.carta{
+    position:absolute;
+    width:280px;
+    height:200px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    transform:translateY(0);
+    transition:0.5s;
+    z-index:-1;
+}
+
+.sobre.abierto .carta{
+    transform:translateY(-210px);
+    z-index:2;
+}
+
+h2{
+    color:#ff4d6d;
+    font-size:18px;
+}
+
+.botones{
+    margin-top:15px;
+    position:relative;
+    height:60px;
+}
+
+button{
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    position:absolute;
+}
+
+#si{
+    background:#28a745;
+    color:white;
+    left:40px;
+}
+
+#no{
+    background:#dc3545;
+    color:white;
+    right:40px;
+}
+
+.mensaje{
+    margin-top:10px;
+    font-weight:bold;
+    display:none;
+}
+
+#mensajeSi{
+    color:#ff4d6d;
+}
+
+#mensajeNo{
+    color:#dc3545;
+}
+
+.confeti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:yellow;
+    animation:caer 3s linear forwards;
+}
+
+@keyframes caer{
+    0%{transform:translateY(-10px) rotate(0deg);}
+    100%{transform:translateY(100vh) rotate(720deg);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="sobre" onclick="abrirCarta()" id="sobre">
+    <div class="carta">
+        <h2>💌 ¿Quieres ser mi San Valentín? 💖</h2>
+
+        <div class="botones">
+            <button id="si" onclick="respuestaSi(event)">Sí 💘</button>
+            <button id="no" onclick="respuestaNo(event)">No 😅</button>
+        </div>
+
+        <div class="mensaje" id="mensajeSi">
+            💕 Sabía que dirías que sí ❤️  
+            Prometo cuidarte, hacerte reír  
+            y que este San Valentín sea inolvidable 💖✨
+        </div>
+
+        <div class="mensaje" id="mensajeNo">
+            😱 ¿NO?  
+            Error 404: Respuesta no válida 😂  
+            Intenta otra vez… la opción correcta es “Sí” 😏💘
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function abrirCarta(){
+    document.getElementById("sobre").classList.add("abierto");
+}
+
+function respuestaSi(e){
+    e.stopPropagation();
+    document.getElementById("mensajeNo").style.display="none";
+    document.getElementById("mensajeSi").style.display="block";
+    lanzarConfeti();
+}
+
+function respuestaNo(e){
+    e.stopPropagation();
+    document.getElementById("mensajeSi").style.display="none";
+    document.getElementById("mensajeNo").style.display="block";
+}
+
+function lanzarConfeti(){
+    for(let i=0;i<50;i++){
+        let confeti=document.createElement("div");
+        confeti.classList.add("confeti");
+        confeti.style.left=Math.random()*100+"vw";
+        confeti.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(confeti);
+        setTimeout(()=>{confeti.remove();},3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
